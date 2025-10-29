@@ -3,15 +3,9 @@ import styles from "./page.module.css";
 import Image from "next/image";
 import ecom from "../../public/images/ecom.jpg";
 import business from "../../public/images/business.jpg";
+import head from "../../public/images/head.png";
 
-const menus = [
-  "Home",
-  "About",
-  "Tech Stack",
-  "Services",
-  "Projects",
-  "Contact",
-];
+const menus = ["About", "Projects", "Contact"];
 const skills = [
   "React",
   "Angular",
@@ -50,71 +44,87 @@ export default function Home() {
           </div>
         </div>
       </nav>
+      <div className={styles.mainContent}>
+        {/* Intro Section */}
+        <section id="home" className={styles.introduction}>
+          <div className={styles.introImage}>
+            <Image
+              src={head}
+              alt="picture"
+              fill
+              // style={{ objectFit: "cover" }}
+            />
+            <span>
+              <h2>Software Developer</h2>
+              <p>React JS • JavaScript • UI/UX</p>
+              <button>
+                <a href="project">Explore My Work</a>
+              </button>
+            </span>
 
-      {/* Intro Section */}
-      <section id="home" className={styles.introduction}>
-        <h2>Frontend Developer</h2>
-        <p>ReactJS • Angular • JavaScript • UI/UX</p>
-        <button>
-          <a href="project">Explore Recent Work</a>
-        </button>
-      </section>
-
-      {/* About Section */}
-      <section id="about" className={styles.about}>
-        {/* <img src="/profile.jpg" alt="my-profile-picture" /> */}
-        <h2>About Me</h2>
-        <p>
-          I’m Sushmitha, a passionate frontend developer with 5 years of
-          experience building modern, scalable, and user-friendly applications.
-          I specialize in ReactJS, Angular, and UI/UX development, ensuring
-          pixel-perfect designs and high-performance applications.
-        </p>
-      </section>
-
-      {/* Tech Stack Section */}
-      <section id="tech-stack" className={styles.skills}>
-        <div className={styles.skillset}>
-          <h2>Tech Stack</h2>
-          <div>
-            {skills.map((tech) => (
-              <span key={tech}>{tech}</span>
-            ))}
+            {/* </span> */}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Services Section */}
-      <section id="services" className={styles.services}>
-        <h2>Services</h2>
-        <div className={styles.gridContainer}>
+        {/* About Section */}
+        <section id="about" className={styles.about}>
+          {/* <img src="/profile.jpg" alt="my-profile-picture" /> */}
+          <h2>About Me</h2>
+          <p>
+            I’m Sushmitha, a Frontend Developer with 5 years of experience
+            building modern, scalable, and user-focused web applications. I
+            specialize in ReactJS, Angular, and UI/UX, creating intuitive
+            interfaces and performance-optimized designs that drive user
+            engagement..
+          </p>
+          <p>
+            I enjoy transforming complex ideas into simple, beautiful interfaces
+            and collaborating closely with teams to bring designs to life.
+          </p>{" "}
+        </section>
+
+        {/* Tech Stack Section */}
+        <section id="tech-stack" className={styles.skills}>
+          <div className={styles.skillset}>
+            <h2>Tech Stack</h2>
+            <div>
+              {skills.map((tech) => (
+                <span key={tech}>{tech}</span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Services Section */}
+        <section id="services" className={styles.services}>
+          <h2>Services</h2>
           {Services.map((item) => (
-            <div key={item.title} className={`${styles.gridItem}`}>
-              <div className={styles.ImageWrapper}>
-                <Image
-                  src={item.img}
-                  alt="picture"
-                  width={350}
-                  height={350}
-                  className={styles.img}
-                />
+            <div key={item.title} className={styles.gridContainer}>
+              <div className={styles.gridItem}>
+                <div className={styles.ImageWrapper}>
+                  <Image
+                    src={item.img}
+                    alt="picture"
+                    width={350}
+                    height={350}
+                    className={styles.img}
+                  />
+                </div>
               </div>
-              <div className={styles.serviceCard}>
-                <h3>{item.title}</h3>
-                <p>{item.desc}</p>
+              <div className={styles.gridItem}>
+                <div className={styles.serviceCard}>
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
+                </div>
               </div>
             </div>
           ))}
-        </div>
-      </section>
-
+        </section>
+      </div>
       {/* Footer */}
       <footer className={styles.footer}>
         <div>
-          <p>
-            © {new Date().getFullYear()} Sushmitha Muruganantham. All rights
-            reserved.
-          </p>
+          <p>© {new Date().getFullYear()} Sushmitha Muruganantham</p>
           <div className={styles.footerLink}>
             <a href="https://github.com/" target="_blank" rel="noreferrer">
               GitHub

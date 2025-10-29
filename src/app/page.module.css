@@ -3,8 +3,7 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background-color: #f9fafb;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  /* font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; */
 }
 
 /* Navbar */
@@ -21,55 +20,70 @@
 .logo {
   font-size: 1.98rem;
   font-weight: 700;
-  color: #2563eb;
+  background-image: linear-gradient(
+    to right,
+    #2195f3,
+    #1664e0,
+    #232ecf,
+    #a144ee
+  );
+  /* -webkit-background-clip: text; */
+  background-clip: text;
+  /* -webkit-text-fill-color: transparent; */
+  color: transparent;
 }
 .menus {
   display: flex;
   gap: 20px;
   font-size: 1rem;
   font-weight: 700;
-  font-family: Georgia, "Times New Roman", Times, serif;
+  /* font-family: Georgia, "Times New Roman", Times, serif; */
   list-style: none;
 }
 .menus button a {
-  color: #4b5563;
+  /* color: #4b5563; */
   transition: all 0.3s ease;
   /* padding: 15px; */
   /* border: 1px solid blue; */
   border-radius: 4px;
   /* background-color: ; */
+  letter-spacing: 1.5px;
 }
 .menus button a:hover {
-  color: #2563eb;
+  color: #e9f2ff;
   transform: translateY(-3px);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-
+.mainContent {
+  margin: 0px 10px;
+  background-color: #e9f2ff;
+}
 /* Intro Section */
 .introduction {
   text-align: center;
-  padding: 100px;
+  padding: 70px 50px;
   width: 100%;
-  background: linear-gradient(to bottom, #fff, #f3f4f6);
+  /* background: linear-gradient(to bottom, #fff, #fff); */
   min-height: 100px;
 }
 .introduction h2 {
   font-size: 3rem;
   font-weight: 800;
-  color: #111827;
+  /* color: #111827; */
   margin-bottom: 16px;
+  letter-spacing: 1.5px;
 }
 .introduction p {
   font-size: 1.125rem;
-  color: #6b7280;
+  /* color: #6b7280; */
   margin-bottom: 32px;
 }
 .introduction button {
-  background-color: #2563eb;
+  background: linear-gradient(90deg, #007bff, #00c2ff);
   color: #fff;
   padding: 12px 24px;
-  border-radius: 8px;
+  border-radius: 30px;
   font-size: 1.125rem;
   font-weight: 500;
   box-shadow: 0 6px 14px rgba(47, 79, 79, 0.12);
@@ -79,19 +93,19 @@
 .introduction button:hover {
   background-color: #1d4ed8;
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(20, 123, 116, 0.6);
+  box-shadow: 0 0 20px #007bff, 0 0 40px #00c2ff;
 }
 
 /* About Section */
 .about {
   padding: 50px 14px;
-  max-width: 1000px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 30px;
   min-height: 300px;
+  background-color: #fff;
 }
 /* .about img {
   width: 192px;
@@ -104,22 +118,25 @@
   font-size: 1.875rem;
   font-weight: 700;
   color: #1f2937;
+  letter-spacing: 1.5px;
+
   /* margin-bottom: 16px; */
 }
 .about p {
-  color: #374151;
+  /* color: #374151; */
   line-height: 1.6;
   font-size: 1.3rem;
+  text-align: center;
 }
 
 /* Tech Stack */
 .skills {
-  background-color: #f3f4f6;
+  /* background-color: #fff; */
   padding: 80px 0;
   min-height: 300px;
 }
 .skillset {
-  max-width: 960px;
+  /* max-width: 960px; */
   margin: 0 auto;
   text-align: center;
 }
@@ -129,6 +146,7 @@
   font-weight: 700;
   color: #1f2937;
   margin-bottom: 24px;
+  letter-spacing: 1.5px;
 }
 .skillset div {
   display: flex;
@@ -137,55 +155,50 @@
   gap: 16px;
 }
 .skillset div span {
-  background-color: #fff;
-  padding: 16px 24px;
-  border: 1px solid #e5e7eb;
-  border-radius: 4px;
-  font-size: 1rem;
-  font-weight: 600;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  background-color: #161717;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1.125rem;
+  font-weight: 500;
+  box-shadow: 0 6px 14px rgba(47, 79, 79, 0.12);
   transition: all 0.3s ease;
+  cursor: pointer;
 }
 .skillset div span:hover {
-  background-color: #eff6ff;
-  transform: scale(1.05);
+  background-color: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(20, 123, 116, 0.6);
 }
 
 /* Services */
 .services {
-  padding: 80px 24px;
-  max-width: 960px;
-  margin: 0 auto;
+  background-color: #f9fafb;
+  padding: 50px;
+  /* max-width: 960px; */
+  margin: 50px auto;
+  width: 100%;
 }
 .services h2 {
   text-align: center;
   font-size: 1.875rem;
   font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 40px;
 }
 .gridContainer {
   display: grid;
-  gap: 64px;
+  grid-template-columns: 2fr 4fr;
+  gap: 5px;
 }
 .gridItem {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 40px;
+  /* background-color: #007bff; */
+  /* border: 1px solid #e5e7eb; */
+  /* border-radius: 12px; */
+  padding: 20px;
+  align-self: center;
 }
-/* .gridItem.reverse {
-  flex-direction: column-reverse;
-} */
-/* @media (min-width: 768px) {
-  .gridItem {
-    flex-direction: row;
-  }
-  .gridItem.reverse {
-    flex-direction: row-reverse;
-  }
-} */
-/* .ImageWrapper {
-  flex-shrink: 0;
-} */
+
 .ImageWrapper .img {
   object-fit: cover;
   border-radius: 12px;
@@ -196,8 +209,8 @@
   transform: scale(1.05);
 }
 .serviceCard {
-  background-color: #fff;
-  padding: 32px;
+  background-color: #e9f2ff;
+  padding: 50px;
   border-radius: 12px;
   box-shadow: 0 6px 22px rgba(0, 0, 0, 0.08);
   transition: box-shadow 0.3s ease;
@@ -209,33 +222,50 @@
   font-size: 1.5rem;
   font-weight: 600;
   color: #111827;
-  margin-bottom: 12px;
+  margin-bottom: 20px;
+  letter-spacing: 1.5px;
 }
 .serviceCard p {
-  color: #6b7280;
+  color: #3d3c3c;
   line-height: 1.6;
 }
 
 /* Footer */
 .footer {
-  background-color: #111827;
-  color: #9ca3af;
-  padding: 24px 0;
-  margin-top: auto;
+  background-color: #fff;
+  /* color: #9ca3af; */
+  padding: 20px 0;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
 }
 .footer div {
-  max-width: 960px;
-  margin: 0 auto;
+  /* max-width: 960px; */
+  /* margin: 0 auto; */
   padding: 0 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 16px;
 }
+.footer p {
+  margin: 0;
+  background-image: linear-gradient(
+    to right,
+    #2195f3,
+    #1664e0,
+    #232ecf,
+    #a144ee
+  );
+  /* -webkit-background-clip: text; */
+  background-clip: text;
+  /* -webkit-text-fill-color: transparent; */
+  color: transparent;
+}
 @media (min-width: 768px) {
   .footer div {
     flex-direction: row;
-    justify-content: space-between;
+    justify-content: space-around;
   }
 }
 .footerLink {
@@ -243,10 +273,28 @@
   gap: 16px;
 }
 .footerLink a {
-  color: #9ca3af;
   text-decoration: none;
   transition: color 0.3s ease;
+  /* color: #3d3c3c; */
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
 }
 .footerLink a:hover {
-  color: #fff;
+  color: #9ca3af;
+}
+
+.introImage {
+  position: relative; /* Required for Image fill */
+  width: 100%;
+  height: 400px; /* or any height you want */
+  overflow: hidden;
+  border-radius: 16px;
+}
+.introImage span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
 }
