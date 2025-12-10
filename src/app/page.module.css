@@ -12,7 +12,7 @@
   box-shadow: 0 3px 8px rgba(47, 79, 79, 0.07);
 }
 .navbar div {
-  padding: 16px 24px;
+  padding: 10px;
   display: flex;
   justify-content: space-around;
   align-items: center;
@@ -62,7 +62,7 @@
 /* Intro Section */
 .introduction {
   text-align: center;
-  padding: 70px 50px;
+  /* padding: 70px 50px; */
   width: 100%;
   /* background: linear-gradient(to bottom, #fff, #fff); */
   min-height: 100px;
@@ -127,6 +127,9 @@
   line-height: 1.6;
   font-size: 1.3rem;
   text-align: center;
+}
+
+.Workhistory {
 }
 
 /* Tech Stack */
@@ -297,4 +300,22 @@
   left: 50%;
   transform: translate(-50%, -50%);
   color: white;
+}
+
+.flex {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-direction: row;
+}
+
+.verticalbar {
+  /* border: 10px solid #000; */
+  padding: 10px;
+  height: 100%;
+  width: 2px;
+  background-color: #007bff;
+}
+.flexItem {
+  flex: 1;
 }
