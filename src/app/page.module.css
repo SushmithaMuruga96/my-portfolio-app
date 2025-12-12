@@ -57,27 +57,32 @@
 }
 .mainContent {
   margin: 0px 10px;
-  background-color: #e9f2ff;
+  background-color: #000000;
 }
 /* Intro Section */
 .introduction {
-  text-align: center;
-  /* padding: 70px 50px; */
+  padding: 10px;
+  height: 300px;
   width: 100%;
-  /* background: linear-gradient(to bottom, #fff, #fff); */
-  min-height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  border: 1px solid #e5e7eb;
 }
-.introduction h2 {
+/* .introduction h2 {
   font-size: 3rem;
   font-weight: 800;
-  /* color: #111827; */
+  color: #111827;
   margin-bottom: 16px;
   letter-spacing: 1.5px;
-}
+} */
 .introduction p {
-  font-size: 1.125rem;
-  /* color: #6b7280; */
-  margin-bottom: 32px;
+  font-size: 1.4rem;
+  line-height: 1.8;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
 }
 .introduction button {
   background: linear-gradient(90deg, #007bff, #00c2ff);
@@ -130,34 +135,34 @@
 }
 
 .Workhistory {
+  height: auto;
+  margin-bottom: 30px;
 }
 
-/* Tech Stack */
 .skills {
-  /* background-color: #fff; */
-  padding: 80px 0;
-  min-height: 300px;
+  min-height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 20px;
+  border: 1px solid #e5e7eb;
+}
+.skills h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1.8px;
 }
 .skillset {
-  /* max-width: 960px; */
-  margin: 0 auto;
-  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
-.skillset h2 {
-  font-size: 1.875rem;
-  font-weight: 700;
-  color: #1f2937;
-  margin-bottom: 24px;
-  letter-spacing: 1.5px;
-}
-.skillset div {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 16px;
-}
-.skillset div span {
+.skillset span {
   background-color: #161717;
   color: #fff;
   padding: 12px 24px;
@@ -168,10 +173,10 @@
   transition: all 0.3s ease;
   cursor: pointer;
 }
-.skillset div span:hover {
+.skillset span:hover {
   background-color: #1d4ed8;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(20, 123, 116, 0.6);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(47, 79, 79, 0.2);
 }
 
 /* Services */
@@ -304,18 +309,65 @@
 
 .flex {
   display: flex;
-  justify-content: space-around;
+  justify-content: space-evenly;
   align-items: center;
-  flex-direction: row;
+  gap: 20px;
 }
 
-.verticalbar {
-  /* border: 10px solid #000; */
+.outerFlexItem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Vertical line */
+.outerFlexItem::after {
+  content: "";
+  position: absolute;
+  left: 50px; /* adjust based on your layout */
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #fff; /* line color */
+  opacity: 0.4; /* optional */
+}
+/* .verticalbar {
+  border-left: 10px solid #000;
   padding: 10px;
   height: 100%;
   width: 2px;
   background-color: #007bff;
-}
+} */
 .flexItem {
-  flex: 1;
+  gap: 20px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  flex-direction: row;
+  color: #fff;
+}
+.flexItem div {
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+}
+.flexItem div p::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px; /* thickness of the line */
+  background: #fff; /* color of the line */
+  top: 50%; /* vertical alignment */
+  transform: translateY(-50%);
+}
+.flexItem div p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  background-color: #3d3c3c;
+  padding: 20px;
+  border-radius: 10px;
+  margin: 15px;
 }
