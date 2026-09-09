@@ -6,16 +6,7 @@ import business from "../../public/images/business.jpg";
 import head from "../../public/images/head.png";
 
 const menus = ["About", "Projects", "Contact"];
-const skills = [
-  "React",
-  "Angular",
-  "JavaScript",
-  "TypeScript",
-  "Next.js",
-  "Redux",
-  "Node.js",
-  "Java",
-];
+const skills = ["HTML", "CSS", "JavaScript", "React JS", "Redux", "TypeScript"];
 const Services = [
   {
     title: "Frontend Development",
