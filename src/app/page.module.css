@@ -143,6 +143,7 @@
   .aboutContent, .skillsHeader, .educationContent { grid-template-columns: 1fr; gap: 35px; }
   .stats { gap: 18px; margin-top: 40px; }
   .skillset { grid-template-columns: repeat(2, 1fr); margin-top: 45px; }
+  .skillset span { font-size: 0.7rem; }
   .experienceItem { grid-template-columns: 1fr; gap: 8px; }
   .education { padding: 70px 0; }
   .footer { padding-top: 70px; }
