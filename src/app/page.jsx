@@ -1,168 +1,148 @@
-import React from "react";
 import styles from "./page.module.css";
-import Image from "next/image";
-import ecom from "../../public/images/ecom.jpg";
-import business from "../../public/images/business.jpg";
-import head from "../../public/images/head.png";
 
-const menus = ["About", "Projects", "Contact"];
-const skills = ["HTML", "CSS", "JavaScript", "React JS", "Redux", "TypeScript"];
-const Services = [
+const menus = ["About", "Experience", "Contact"];
+const skills = ["React", "Next.js", "JavaScript", "TypeScript", "Node.js", "Java"];
+
+const experience = [
   {
-    title: "Frontend Development",
-    desc: "Building responsive and modern web applications with React, Angular, and Next.js.",
-    img: ecom,
+    period: "Mar 2025 - Sept 2025",
+    company: "Cybergate Defense",
+    location: "Abu Dhabi, UAE",
+    description:
+      "Built a real-time Customer Analytics Dashboard with React.js, AmCharts4, and WebSocket data feeds. Implemented Azure MFA authentication and CI/CD pipelines for secure deployments.",
   },
   {
-    title: "Backend Support",
-    desc: "Providing API integration and backend support with Node.js and Java.",
-    img: business,
+    period: "Jan 2023 - May 2024",
+    company: "Digital Mobile Innovation",
+    location: "Chennai, India",
+    description:
+      "Delivered Massachusetts Federal Government projects with React.js, Java Spring Boot, and SQL, alongside real-time steel manufacturing dashboards using Angular and AmCharts4.",
+  },
+  {
+    period: "Mar 2019 - Dec 2022",
+    company: "Gravity Softnet Trading LLC",
+    location: "Dubai, UAE",
+    description:
+      "Designed enterprise applications and e-commerce platforms with React.js, Node.js, and Material UI. Integrated REST APIs and live analytics dashboards with Recharts.",
   },
 ];
 
-// const backgroundImageStyle = {
-//   backgroundImage: `url('/images/head.png')`,
-//   backgroundSize: "cover",
-//   backgroundPosition: "center",
-//   backgroundRepeat: "no-repeat",
-//   width: "100%",
-//   height: "100%",
-// };
 export default function Home() {
   return (
     <div className={styles.container}>
-      <nav className={styles.navbar}>
-        <div>
-          <h1 className={styles.logo}>Sushmitha Muruganantham</h1>
-          <div className={styles.menus}>
-            {menus.map((text) => (
-              <button key={text}>
-                <a href={`#${text.toLowerCase()}`}>{text}</a>
-              </button>
-            ))}
-          </div>
-        </div>
-      </nav>
-      <div className={styles.mainContent}>
-        <section id="home" className={styles.introduction}>
-          {/* <div className={styles.introImage}> */}
-          {/* <Image
-              src={head}
-              alt="picture"
-              fill
-              // style={{ objectFit: "cover" }}
-            /> */}
-          {/* <span> */}
-          <p>
-            I’m Web Developer with 5 years of experience building modern,
-            scalable, and user-focused web applications.
-          </p>
-          {/* </span> */}
-
-          {/* </span> */}
-          {/* </div> */}
-        </section>
-        <section id="tech-stack" className={styles.skills}>
-          <h2>Tech Stack</h2>
-          <div className={styles.skillset}>
-            {skills.map((tech) => (
-              <span key={tech}>{tech}</span>
-            ))}
-          </div>
-        </section>
-
-        <section id="Workhistory" className={styles.Workhistory}>
-          <h2>Work History</h2>
-          <div className={styles.flex}>
-            <div className={styles.outerFlexItem}>
-              <div className={styles.flex}>
-                <div className={styles.flexItem}>
-                  <p> Mar 2025 – Sept 2025</p>
-                  <div>
-                    <h2> CYBERGATE DEFENSE - ABUDHABI, UAE</h2>
-                    <p>
-                      Built a real-time Customer Analytics Dashboard using
-                      React.js, Amcharts4, and WebSocket-based data feeds,
-                      improving user insights for trading and analytics.
-                      <br />
-                      Implemented Azure MFA authentication and CI/CD pipelines,
-                      ensuring secure deployments.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className={styles.flex}>
-                <div className={styles.flexItem}>
-                  <p>Jan 2023 – May 2024</p>
-                  <div>
-                    <h2> DIGITAL MOBILE INNOVATION - CHENNAI, INDIA</h2>
-                    <p>
-                      Developed Massachusetts Federal Government projects using
-                      React.js, Java Spring Boot, and SQL, ensuring secure and
-                      scalable web solutions. <br />
-                      Built Steel Manufacturing Analytics Dashboards using
-                      Angular and Amcharts4, providing real-time production
-                      insights.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className={styles.flex}>
-                <div className={styles.flexItem}>
-                  <p>Mar 2019 – Dec 2022</p>
-                  <div>
-                    <h2>GRAVITY SOFTNET TRADING LLC - DUBAI, UAE</h2>
-                    <p>
-                      Design and Develop software in enterprise level
-                      applications and E-commerce platforms using React.js,
-                      Node.js, and Material UI. <br />
-                      Integrated REST APIs and real-time data components for
-                      analytics dashboards using Recharts.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* <section id="services" className={styles.services}>
-          <h2>Services</h2>
-          {Services.map((item) => (
-            <div key={item.title} className={styles.gridContainer}>
-              <div className={styles.gridItem}>
-                <div className={styles.ImageWrapper}>
-                  <Image
-                    src={item.img}
-                    alt="picture"
-                    width={350}
-                    height={350}
-                    className={styles.img}
-                  />
-                </div>
-              </div>
-              <div className={styles.gridItem}>
-                <div className={styles.serviceCard}>
-                  <h3>{item.title}</h3>
-                  <p>{item.desc}</p>
-                </div>
-              </div>
-            </div>
+      <header className={styles.navbar}>
+        <a className={styles.logo} href="#home" aria-label="Sushmitha home">
+          SM<span>.</span>
+        </a>
+        <nav className={styles.menus} aria-label="Main navigation">
+          {menus.map((text) => (
+            <a key={text} href={`#${text.toLowerCase()}`}>
+              {text}
+            </a>
           ))}
-        </section> */}
-      </div>
-      {/* Footer */}
-      <footer className={styles.footer}>
+        </nav>
+        <a className={styles.navCta} href="mailto:s30496usi@gmail.com">
+          Let&apos;s talk <span aria-hidden="true">↗</span>
+        </a>
+      </header>
+
+      <main>
+        <section id="home" className={styles.hero}>
+          <div className={styles.heroCopy}>
+            <p className={styles.eyebrow}>Frontend developer / Problem solver</p>
+            <h1>
+              Building digital
+              <em> experiences</em> that matter.
+            </h1>
+            <p className={styles.heroText}>
+              I&apos;m Sushmitha, a web developer with 5 years of experience
+              creating modern, scalable, and user-focused applications.
+            </p>
+            <div className={styles.heroActions}>
+              <a className={styles.primaryButton} href="#experience">
+                View my work <span aria-hidden="true">↓</span>
+              </a>
+              <a className={styles.secondaryButton} href="mailto:s30496usi@gmail.com">
+                Get in touch <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+          <div className={styles.heroVisual} aria-hidden="true">
+            <div className={`${styles.orbit} ${styles.orbitOne}`} />
+            <div className={`${styles.orbit} ${styles.orbitTwo}`} />
+            <div className={styles.heroBadge}>
+              <span>5+</span>
+              years
+              <br />
+              crafting
+            </div>
+            <div className={styles.heroMark}>{"</>"}</div>
+          </div>
+        </section>
+
+        <section id="about" className={styles.about}>
+          <div className={styles.sectionLabel}>01 / About</div>
+          <div className={styles.aboutContent}>
+            <h2>Thoughtful code.<br /><span>Meaningful results.</span></h2>
+            <div>
+              <p>
+                I turn complex ideas into clean, intuitive interfaces. From
+                real-time analytics to secure government platforms, I care
+                about the details that make products feel effortless.
+              </p>
+              <div className={styles.stats}>
+                <div><strong>15+</strong><span>Projects delivered</span></div>
+                <div><strong>3</strong><span>Countries worked in</span></div>
+                <div><strong>100%</strong><span>Curiosity driven</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="projects" className={styles.skillsSection}>
+          <div className={styles.sectionLabel}>02 / Toolkit</div>
+          <div className={styles.skillsHeader}>
+            <h2>The tools I use<br /><span>to bring ideas to life.</span></h2>
+            <p>A flexible toolkit for building fast, accessible, and reliable web experiences.</p>
+          </div>
+          <div className={styles.skillset}>
+            {skills.map((skill, index) => (
+              <span key={skill}><b>0{index + 1}</b>{skill}</span>
+            ))}
+          </div>
+        </section>
+
+        <section id="experience" className={styles.experience}>
+          <div className={styles.sectionLabel}>03 / Experience</div>
+          <h2>A track record of <span>shipping.</span></h2>
+          <div className={styles.timeline}>
+            {experience.map((item) => (
+              <article className={styles.experienceItem} key={item.company}>
+                <p className={styles.period}>{item.period}</p>
+                <div className={styles.experienceDetails}>
+                  <h3>{item.company}</h3>
+                  <p className={styles.location}>{item.location}</p>
+                  <p>{item.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      <footer id="contact" className={styles.footer}>
         <div>
+          <p className={styles.footerEyebrow}>Have a project in mind?</p>
+          <h2>Let&apos;s make something<br /><span>great together.</span></h2>
+        </div>
+        <a className={styles.footerEmail} href="mailto:s30496usi@gmail.com">
+          s30496usi@gmail.com <span aria-hidden="true">↗</span>
+        </a>
+        <div className={styles.footerBottom}>
           <p>© {new Date().getFullYear()} Sushmitha Muruganantham</p>
           <div className={styles.footerLink}>
-            <a href="https://github.com/" target="_blank" rel="noreferrer">
-              GitHub
-            </a>
-            <a href="https://linkedin.com/" target="_blank" rel="noreferrer">
-              LinkedIn
-            </a>
-            <a href="mailto:s30496usi@gmail.com">Email</a>
+            <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
           </div>
         </div>
       </footer>
