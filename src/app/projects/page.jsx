@@ -49,13 +49,6 @@ export default function Projects() {
             link="https://fazaastores.com/"
           />
         </ScrollReveal>
-        {/* <ProjectCard
-          title="Yas Island Ticket Booking Platform"
-          description="Responsive booking workflows, reusable interfaces, email templates, and PDF designs built for a high-visibility theme park platform."
-          images={["/images/head.png", "/images/Image7.jpeg"]}
-          link=""
-        /> */}
-
         <ScrollReveal delay={160}>
           <ProjectCard
             title="Sales & Business Analytics"

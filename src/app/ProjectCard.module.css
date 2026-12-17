@@ -21,10 +21,6 @@
   background: var(--portfolio-surface-muted);
 }
 
-.imageGrid:has(.imageLink) {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
 .imageLink {
   position: relative;
   min-width: 0;
