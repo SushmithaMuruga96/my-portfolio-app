@@ -20,7 +20,7 @@ const poppins = Poppins({
 export const metadata = {
   title: "Sushmitha Muruganantham | Frontend Developer",
   description:
-    "Portfolio of Sushmitha Muruganantham, a frontend developer specializing in React, TypeScript, JavaScript, and real-time analytics applications.",
+    "Portfolio of Sushmitha Muruganantham, a React.js frontend developer with 5+ years of IT experience and 4+ years of professional frontend development.",
 };
 
 export default function RootLayout({ children }) {

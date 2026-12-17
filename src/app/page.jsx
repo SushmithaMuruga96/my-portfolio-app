@@ -1,62 +1,77 @@
 import styles from "./page.module.css";
+import ScrollReveal from "./ScrollReveal";
+import ThemeToggle from "./ThemeToggle";
 
-const menus = ["About", "Experience", "Skills", "Contact"];
+const menus = [
+  { label: "About", href: "#about" },
+  { label: "Experience", href: "#experience" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "/projects" },
+  { label: "Contact", href: "#contact" },
+];
 const skills = [
   "HTML5",
   "CSS3",
   "JavaScript",
-  "TypeScript",
   "React.js",
-  "React Redux",
+  "TypeScript",
+  "Angular",
+  "Redux Toolkit",
+  "Redux",
+  "React Context API",
+  "Material UI",
+  "SCSS",
   "RESTful APIs",
-  "CI/CD Pipelines",
+  "WebSocket",
+  "Recharts",
+  "AmCharts4",
   "Git",
 ];
 
 const experience = [
   {
     period: "Mar 2025 - Aug 2025",
-    company: "CyberGate Defence",
-    role: "Software Developer",
+    company: "Cyber Gate Defense",
+    role: "Frontend Developer (Contract)",
     location: "Abu Dhabi, United Arab Emirates",
     bullets: [
-      "Developed a real-time Customer Analytics Dashboard using React.js, AmCharts4, React Hooks, and WebSocket data streams.",
-      "Implemented secure Azure MFA authentication and authorization workflows for login and signup.",
-      "Improved frontend performance by 40% through lazy loading, code splitting, and optimized React rendering.",
-      "Built reusable functional components and custom hooks while collaborating with cybersecurity and backend teams.",
+      "Designed and developed responsive, reusable React.js components for a Customer Analytics Dashboard.",
+      "Built interactive data visualizations with AmCharts4 and integrated REST APIs and WebSocket streams for real-time monitoring.",
+      "Implemented Azure MFA authentication and authorization, and improved application performance by approximately 40% through lazy loading, code splitting, and render optimization.",
+      "Collaborated with backend teams on debugging, code reviews, testing, CI/CD deployments, SEO fundamentals, and WCAG accessibility.",
     ],
   },
   {
     period: "Oct 2024 - Dec 2024",
     company: "Miral Experiences",
-    role: "Software Developer",
+    role: "Frontend Developer (Contract)",
     location: "Abu Dhabi, United Arab Emirates",
     bullets: [
-      "Developed responsive UI layouts, email templates, and PDF designs with SCSS, CSS, and HTML5.",
-      "Integrated RESTful APIs with React components for dynamic application workflows.",
-      "Contributed to Azure DevOps CI/CD pipeline setup, deployments, Agile planning, and cross-browser debugging.",
+      "Developed responsive interfaces for a Yas Island theme park ticket booking platform.",
+      "Created reusable UI layouts, email templates, and PDF designs for booking workflows.",
+      "Maintained cross-browser compatibility and responsive layouts across screen sizes while collaborating through Azure DevOps and CI/CD.",
     ],
   },
   {
     period: "Jan 2023 - Apr 2024",
-    company: "Gravity Soft Net LLC Trading",
+    company: "Gravity Soft Net Trading LLC",
     role: "Software Developer",
     location: "Dubai, United Arab Emirates",
     bullets: [
-      "Built enterprise and e-commerce features using React.js, TypeScript, MUI, and Node.js.",
-      "Developed interactive Recharts analytics dashboards and integrated complex RESTful APIs.",
-      "Improved page load speed by 40%, increased development efficiency by 20%, and supported Azure App Services deployments.",
+      "Built responsive e-commerce, government jail management, and sales analytics applications using React.js, JavaScript, MUI, and Redux Toolkit.",
+      "Developed reusable components for product search, filtering, cart management, location-based features, role-based workflows, and Arabic localization.",
+      "Integrated REST APIs and built interactive KPI dashboards and data visualizations using Recharts.",
     ],
   },
   {
     period: "Mar 2019 - Dec 2022",
-    company: "Digital Mobile Innovations",
+    company: "Digital Mobile Innovation",
     role: "Associate Software Developer",
     location: "Chennai, India",
     bullets: [
-      "Developed secure government web applications with React.js, Java Spring Boot, SQL, JavaScript, HTML5, and CSS3.",
-      "Built real-time steel manufacturing analytics dashboards using Angular and AmCharts4.",
-      "Reduced API latency by 15% through optimized frontend-backend interaction and efficient asynchronous data handling.",
+      "Developed responsive interfaces and interactive dashboards for Wild Birds Unlimited, steel manufacturing analytics, and MetaCX.",
+      "Built reusable React and Angular dashboard components, KPI cards, filters, and AmCharts4 visualizations.",
+      "Integrated REST APIs and AJAX, and collaborated with cross-functional teams, backend developers, and Agile/Scrum teams.",
     ],
   },
 ];
@@ -69,12 +84,13 @@ export default function Home() {
           SM<span>.</span>
         </a>
         <nav className={styles.menus} aria-label="Main navigation">
-          {menus.map((text) => (
-            <a key={text} href={`#${text.toLowerCase()}`}>
-              {text}
+          {menus.map((item) => (
+            <a key={item.label} href={item.href}>
+              {item.label}
             </a>
           ))}
         </nav>
+        <ThemeToggle />
         <a className={styles.navCta} href="mailto:s30496usi@gmail.com">
           Let&apos;s talk <span aria-hidden="true">↗</span>
         </a>
@@ -91,9 +107,9 @@ export default function Home() {
               <em> experiences</em> that matter.
             </h1>
             <p className={styles.heroText}>
-              I&apos;m Sushmitha, a frontend developer with 6 years of
-              experience building responsive, scalable, and performance-focused
-              applications.
+              I&apos;m Sushmitha, a frontend developer with 5+ years of IT
+              experience and 4+ years of professional frontend development,
+              specializing in React.js and performance-focused user experiences.
             </p>
             <div className={styles.heroActions}>
               <a className={styles.primaryButton} href="#experience">
@@ -111,7 +127,7 @@ export default function Home() {
             <div className={`${styles.orbit} ${styles.orbitOne}`} />
             <div className={`${styles.orbit} ${styles.orbitTwo}`} />
             <div className={styles.heroBadge}>
-              <span>6</span>
+              <span>5+</span>
               years
               <br />
               crafting
@@ -120,7 +136,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="about" className={styles.about}>
+        <ScrollReveal as="section" id="about" className={styles.about}>
           <div className={styles.sectionLabel}>01 / About</div>
           <div className={styles.aboutContent}>
             <h2>
@@ -130,13 +146,14 @@ export default function Home() {
             </h2>
             <div>
               <p>
-                I turn complex ideas into clean, intuitive interfaces. From
-                real-time analytics to secure government platforms, I care about
-                the details that make products feel effortless.
+                I turn complex requirements into clean, responsive interfaces.
+                From real-time analytics and secure government platforms to
+                e-commerce and ticket booking experiences, I build reusable,
+                accessible solutions that remain easy to maintain.
               </p>
               <div className={styles.stats}>
                 <div>
-                  <strong>6</strong>
+                  <strong>5+</strong>
                   <span>Years of experience</span>
                 </div>
                 <div>
@@ -150,9 +167,9 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </section>
+        </ScrollReveal>
 
-        <section id="skills" className={styles.skillsSection}>
+        <ScrollReveal as="section" id="skills" className={styles.skillsSection}>
           <div className={styles.sectionLabel}>02 / Toolkit</div>
           <div className={styles.skillsHeader}>
             <h2>
@@ -174,16 +191,25 @@ export default function Home() {
               </span>
             ))}
           </div>
-        </section>
+        </ScrollReveal>
 
-        <section id="experience" className={styles.experience}>
+        <ScrollReveal
+          as="section"
+          id="experience"
+          className={styles.experience}
+        >
           <div className={styles.sectionLabel}>03 / Experience</div>
           <h2>
             A track record of <span>shipping.</span>
           </h2>
           <div className={styles.timeline}>
-            {experience.map((item) => (
-              <article className={styles.experienceItem} key={item.company}>
+            {experience.map((item, index) => (
+              <ScrollReveal
+                as="article"
+                className={styles.experienceItem}
+                key={item.company}
+                delay={index * 70}
+              >
                 <p className={styles.period}>{item.period}</p>
                 <div className={styles.experienceDetails}>
                   <h3>{item.company}</h3>
@@ -195,12 +221,14 @@ export default function Home() {
                     ))}
                   </ul>
                 </div>
-              </article>
+              </ScrollReveal>
             ))}
           </div>
-        </section>
-        <section className={styles.education}>
-          <div className={styles.sectionLabel}>04 / Education</div>
+        </ScrollReveal>
+        <ScrollReveal as="section" className={styles.education}>
+          <div className={styles.sectionLabel}>
+            04 / Education & Development
+          </div>
           <div className={styles.educationContent}>
             <h2>
               Always learning,
@@ -208,15 +236,25 @@ export default function Home() {
               <span>always improving.</span>
             </h2>
             <div>
-              <h3>Bachelor of Technology / Engineering - Computers</h3>
-              <p>Anna University BIT-Campus College, Trichy, Tamil Nadu</p>
-              <span>2018 · India</span>
+              <h3>
+                Bachelor of Engineering - Computer Science and Engineering
+              </h3>
+              <p>Anna University, Tamil Nadu, India</p>
+              <span>2014 - 2018</span>
+              {/* <h3 style={{ marginTop: "28px" }}>Professional Development</h3>
+              <p>
+                Taking a career break since September 2025 for maternity and
+                childcare responsibilities. Currently strengthening React 18,
+                Redux Toolkit, REST API integration, reusable components,
+                Python, and practical Agentic AI application development.
+              </p>
+              <span>Available for full-time frontend opportunities</span> */}
             </div>
           </div>
-        </section>
+        </ScrollReveal>
       </main>
 
-      <footer id="contact" className={styles.footer}>
+      <ScrollReveal as="footer" id="contact" className={styles.footer}>
         <div>
           <p className={styles.footerEyebrow}>Have a project in mind?</p>
           <h2>
@@ -231,15 +269,23 @@ export default function Home() {
         <div className={styles.footerBottom}>
           <p>© {new Date().getFullYear()} Sushmitha Muruganantham</p>
           <div className={styles.footerLink}>
-            <a href="https://github.com/" target="_blank" rel="noreferrer">
+            <a
+              href="https://github.com/SushmithaMuruga96/"
+              target="_blank"
+              rel="noreferrer"
+            >
               GitHub
             </a>
-            <a href="https://linkedin.com/" target="_blank" rel="noreferrer">
+            <a
+              href="https://www.linkedin.com/in/sushmithamurugan/"
+              target="_blank"
+              rel="noreferrer"
+            >
               LinkedIn
             </a>
           </div>
         </div>
-      </footer>
+      </ScrollReveal>
     </div>
   );
 }

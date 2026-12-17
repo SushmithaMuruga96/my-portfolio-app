@@ -29,11 +29,12 @@ export default function Contact() {
             I&apos;m always open to discussing new projects, creative ideas, or
             opportunities to be part of your team.
           </p>
+          <p>Dubai, UAE | +971 586971030</p>
           <a href="mailto:s30496usi@gmail.com">s30496usi@gmail.com</a>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">
+          <a href="https://www.linkedin.com/in/sushmithamurugan/" target="_blank" rel="noreferrer">
             LinkedIn
           </a>
-          <a href="https://github.com/" target="_blank" rel="noreferrer">
+          <a href="https://github.com/SushmithaMuruga96/" target="_blank" rel="noreferrer">
             GitHub
           </a>
         </div>

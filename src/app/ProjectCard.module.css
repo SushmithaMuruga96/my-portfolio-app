@@ -1,0 +1,118 @@
+.card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--portfolio-line);
+  background: var(--portfolio-surface);
+  box-shadow: 0 12px 32px rgba(41, 39, 53, 0.06);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(117, 95, 189, 0.55);
+  box-shadow: 0 18px 42px rgba(41, 39, 53, 0.12);
+}
+
+.imageGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  height: 280px;
+  border-bottom: 1px solid var(--portfolio-line);
+  background: var(--portfolio-surface-muted);
+}
+
+.imageGrid:has(.imageLink) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.imageLink {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.imageLink:only-child {
+  grid-column: 1 / -1;
+}
+
+.image {
+  object-fit: cover;
+  padding: 8px;
+  transition: opacity 0.25s ease, transform 0.45s ease;
+}
+
+.card:hover .image {
+  opacity: 0.92;
+  transform: scale(1.025);
+}
+
+.content {
+  min-height: 210px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  margin: 0 0 10px;
+  color: var(--portfolio-accent);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.content h2 {
+  margin: 0;
+  color: var(--portfolio-ink);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.description {
+  margin: 14px 0 22px;
+  color: var(--portfolio-muted);
+  line-height: 1.7;
+}
+
+.viewLink {
+  width: fit-content;
+  margin-top: auto;
+  color: var(--portfolio-accent);
+  border-bottom: 1px solid var(--portfolio-accent);
+  font-size: 0.78rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.viewLink:hover { color: var(--portfolio-accent-hover); }
+
+.viewLink span {
+  margin-left: 6px;
+  color: var(--portfolio-accent);
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.viewLink:hover span { transform: translate(3px, -2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+  .card:hover { transform: none; }
+  .image, .viewLink, .viewLink span { transition: none; }
+  .card:hover .image { transform: none; }
+  .viewLink:hover span { transform: none; }
+}
+
+@media (max-width: 700px) {
+  .imageGrid {
+    height: 220px;
+  }
+
+  .content {
+    min-height: 190px;
+    padding: 22px;
+  }
+}

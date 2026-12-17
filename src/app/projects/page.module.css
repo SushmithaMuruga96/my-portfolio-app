@@ -1,12 +1,55 @@
-.images {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border: 3px solid #333;
-  background-color: #f5f5f5;
-  flex-wrap: wrap;
-  gap: 2px;
-  height: 100px;
-  width: 100%;
-  flex-direction: column;
+.page {
+  min-height: 100vh;
+  background: var(--portfolio-bg);
+  color: var(--portfolio-ink);
+  padding-bottom: 100px;
+  scroll-behavior: smooth;
+}
+
+.hero span {
+  color: var(--portfolio-accent);
+}
+
+.hero {
+  width: min(1160px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 75px 0 55px;
+}
+
+.hero p {
+  color: var(--portfolio-accent);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: 800px;
+  margin: 18px 0 0;
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  font-weight: 500;
+  letter-spacing: -0.07em;
+  line-height: 0.96;
+}
+
+.projectGrid {
+  width: min(1160px, calc(100% - 48px));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 700px) {
+  .hero {
+    padding: 55px 0 40px;
+  }
+
+  .projectGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page { scroll-behavior: auto; }
 }

@@ -1,12 +1,13 @@
 .container {
-  --ink: #f4f1eb;
-  --muted: #a5aaa7;
-  --line: rgba(244, 241, 235, 0.14);
-  --accent: #d4f35a;
+  --ink: var(--portfolio-ink);
+  --muted: var(--portfolio-muted);
+  --line: var(--portfolio-line);
+  --accent: var(--portfolio-accent);
   min-height: 100vh;
   overflow: hidden;
-  background: #111716;
+  background: var(--portfolio-bg);
   color: var(--ink);
+  scroll-behavior: smooth;
 }
 
 .navbar {
@@ -44,10 +45,12 @@
 
 .navCta, .primaryButton {
   background: var(--accent);
-  color: #111716;
+  color: #ffffff;
   font-weight: 600;
   text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+.navCta:hover, .primaryButton:hover { background: var(--portfolio-accent-hover); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(117, 95, 189, 0.2); }
 .navCta {
   padding: 11px 17px;
   font-size: 0.75rem;
@@ -62,6 +65,8 @@
   align-items: center;
   gap: 40px;
 }
+.heroCopy { animation: rise-in 0.75s both; }
+.heroVisual { animation: rise-in 0.9s 0.12s both; }
 .eyebrow, .sectionLabel, .footerEyebrow {
   color: var(--accent);
   font-size: 0.7rem;
@@ -83,17 +88,18 @@
 .secondaryButton { border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
 .secondaryButton:hover { border-color: var(--accent); }
 .heroVisual { position: relative; min-height: 420px; }
-.orbit { position: absolute; border: 1px solid rgba(212, 243, 90, 0.35); border-radius: 50%; transform: rotate(-30deg); }
-.orbitOne { inset: 15% 8%; }
-.orbitTwo { inset: 25% -4%; transform: rotate(55deg); }
+.orbit { position: absolute; border: 1px solid rgba(117, 95, 189, 0.35); border-radius: 50%; transform: rotate(-30deg); }
+.orbitOne { inset: 15% 8%; animation: orbit-drift 9s ease-in-out infinite alternate; }
+.orbitTwo { inset: 25% -4%; transform: rotate(55deg); animation: orbit-drift-two 12s ease-in-out -2s infinite alternate-reverse; }
 .heroBadge {
   position: absolute; top: 25%; right: 8%; width: 132px; height: 132px;
   padding-top: 32px; border-radius: 50%; background: var(--accent);
-  color: #111716; font-size: 0.68rem; line-height: 1.2; text-align: center;
+  color: var(--portfolio-ink); font-size: 0.68rem; line-height: 1.2; text-align: center;
   text-transform: uppercase; letter-spacing: 0.1em;
+  animation: badge-float 4s ease-in-out 1s infinite;
 }
 .heroBadge span { display: block; font-size: 2.5rem; font-weight: 700; letter-spacing: -0.08em; }
-.heroMark { position: absolute; bottom: 12%; left: 28%; color: var(--accent); font-size: 5rem; font-weight: 300; letter-spacing: -0.14em; transform: rotate(-14deg); }
+.heroMark { position: absolute; bottom: 12%; left: 28%; color: var(--accent); font-size: 5rem; font-weight: 300; letter-spacing: -0.14em; transform: rotate(-14deg); animation: mark-pulse 3s ease-in-out infinite; }
 
 .about, .skillsSection, .experience { border-top: 1px solid var(--line); padding: 100px 0; }
 .sectionLabel { margin-bottom: 48px; }
@@ -108,7 +114,8 @@
 .stats span { color: var(--muted); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; }
 .skillsHeader { align-items: end; }
 .skillset { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 70px; border-top: 1px solid var(--line); }
-.skillset span { padding: 22px 12px; border-bottom: 1px solid var(--line); color: var(--ink); font-size: 1.15rem; }
+.skillset span { padding: 22px 12px; border-bottom: 1px solid var(--line); color: var(--ink); font-size: 1.15rem; transition: color 0.2s ease, padding-left 0.2s ease; }
+.skillset span:hover { color: var(--accent); padding-left: 18px; }
 .skillset b { display: inline-block; width: 40px; color: var(--muted); font-size: 0.65rem; font-weight: 400; vertical-align: middle; }
 .experience > h2 { margin-bottom: 65px; }
 .timeline { border-top: 1px solid var(--line); }
@@ -131,6 +138,44 @@
 .footerBottom { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 20px; color: var(--muted); font-size: 0.72rem; }
 .footerBottom p { margin: 0; }
 .footerLink { display: flex; gap: 24px; }
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes orbit-drift {
+  from { transform: rotate(-30deg) scale(0.98); }
+  to { transform: rotate(-24deg) scale(1.03); }
+}
+
+@keyframes orbit-drift-two {
+  from { transform: rotate(55deg) scale(1.02); }
+  to { transform: rotate(49deg) scale(0.98); }
+}
+
+@keyframes badge-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes mark-pulse {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container { scroll-behavior: auto; }
+  .heroCopy, .heroVisual, .orbitOne, .orbitTwo, .heroBadge, .heroMark {
+    animation: none;
+  }
+  .navCta, .primaryButton, .skillset span { transition: none; }
+  .navCta:hover, .primaryButton:hover, .skillset span:hover {
+    transform: none;
+    padding-left: 12px;
+    box-shadow: none;
+  }
+}
 
 @media (max-width: 700px) {
   .navbar, .container main, .container .footer { width: min(100% - 32px, 1160px); }
